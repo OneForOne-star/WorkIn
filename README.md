@@ -13,9 +13,9 @@ Proyecto de título de Ingeniería en Informática (Duoc UC, 2026), hoy en uso c
 
 | Panel de la empresa | QR de asistencia |
 |---|---|
-| ![Panel de la empresa](Sistema/Captura%20de%20pantalla%202026-12-02%20075049.png) | ![QR de asistencia que rota](Sistema/Captura%20de%20pantalla%202026-12-02%20075117.png) |
+| ![Panel de la empresa](docs/img/panel-empresa.png) | ![QR de asistencia que rota](docs/img/qr-asistencia.png) |
 
-![Gestión de tarifas](Sistema/Captura%20de%20pantalla%202026-12-02%20075134.png)
+![Gestión de tarifas](docs/img/tarifas.png)
 
 ## Qué resuelve
 
