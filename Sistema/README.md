@@ -116,6 +116,15 @@ Un único cron cada minuto ejecuta `php artisan schedule:run`, que dispara:
 | `workin:notify-low-priority` | Cada 5 min | Avisa a los de prioridad baja cuando se abre una oferta para ellos |
 | `workin:archive` | Diario | Archiva registros de más de 2 años |
 
+## Pruebas
+
+```bash
+cd backend
+phpunit --bootstrap tests/autoload.php tests/Unit   # fechas, QR, ventanas de marcación y períodos de pago
+```
+
+Se necesita PHP 8.3 y PHPUnit; no hace falta instalar Laravel. GitHub Actions ejecuta estas pruebas en cada pull request, compila la web y comprueba que el esquema de la base cargue desde cero (`.github/workflows/ci.yml`). Todavía no hay pruebas automáticas de los controladores ni del cálculo de montos contra la base de datos.
+
 ## Despliegue (cPanel por SSH, desde Windows)
 
 La web se compila en local y el servidor no necesita Node.
