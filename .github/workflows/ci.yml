@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["Sistema/**", ".github/workflows/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Web (tipos y compilación)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Sistema/frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+
+  api:
+    name: API (sintaxis y pruebas unitarias)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Sistema/backend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: phpunit:11
+      - name: Revisar sintaxis PHP
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - run: phpunit --bootstrap tests/autoload.php tests/Unit
+
+  base-de-datos:
+    name: Base de datos (el esquema carga desde cero)
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: workin
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v6
+      - run: mysql -h127.0.0.1 -uroot -proot workin < Sistema/database/schema/workin_schema_v2.sql
